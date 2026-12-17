@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: lint · tests · offline evals (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: make install
+      - name: Lint
+        run: make lint
+      - name: Validate tenant configs
+        run: make validate-tenants
+      - name: Tests (offline, no API keys)
+        run: make test
+      - name: Evals (offline)
+        run: make evals
+      - name: Eval summary
+        if: always()
+        run: cat evals/results/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.python == '3.12'
+        with:
+          name: eval-results
+          path: evals/results/
+
+  docker:
+    name: docker build + smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t hn-omnichannel-agent .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name agent -p 8000:8000 hn-omnichannel-agent
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/healthz && break || sleep 1; done
+          curl -fsS http://127.0.0.1:8000/healthz
+          curl -fsS -X POST http://127.0.0.1:8000/api/simulate -H 'Content-Type: application/json' \
+            -d '{"tenant_id":"baleadas-dona-tencha","text":"a como las baleadas?"}' | grep -q '"status":"sent"'
+          docker logs agent

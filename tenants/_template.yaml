@@ -1,0 +1,67 @@
+# Template for onboarding a new business. Copy to tenants/<tenant-id>.yaml, fill it in and run:
+#   make validate-tenants
+# Files whose name starts with "_" are ignored by the loader.
+id: my-business            # lowercase letters, digits and dashes
+name: My Business
+vertical: retail           # free text: clinic, restaurant, retail, professional_services, ...
+fictional: false
+city: Tegucigalpa
+address: Street and number
+phone: "+504 0000-0000"
+timezone: America/Tegucigalpa
+
+channels:                  # Meta asset ids used to route webhooks to this tenant (all optional)
+  whatsapp_phone_number_id: null
+  facebook_page_id: null
+  instagram_account_id: null
+
+tone:
+  persona: Ana             # name the assistant uses
+  formality: usted         # usted | vos | tu
+  emoji: true
+  style_notes: ""          # passed to hosted LLMs only
+
+hours:                     # 24h ranges per weekday; [] = closed
+  mon: ["08:00-17:00"]
+  tue: ["08:00-17:00"]
+  wed: ["08:00-17:00"]
+  thu: ["08:00-17:00"]
+  fri: ["08:00-17:00"]
+  sat: []
+  sun: []
+
+booking:
+  enabled: true
+  resource_es: cita
+  resource_en: appointment
+  slot_minutes: 30
+  default_service: main-service
+
+catalog:
+  - sku: main-service
+    name: Main service
+    price_hnl: 100
+    unit: unidad
+    category: general
+    description: ""
+    aliases: []            # other ways customers name it (slang, English, abbreviations)
+    bookable: true
+    duration_min: 30
+
+faqs:
+  - id: pagos
+    q: ¿Qué formas de pago aceptan?
+    a: Efectivo y tarjeta.
+    alt: [pago, tarjeta, efectivo]   # paraphrases/keywords that should also retrieve this answer
+
+knowledge_docs: []         # markdown files relative to this YAML; each "## Section" becomes one chunk
+
+escalation:
+  low_confidence_threshold: 0.6
+  quote_approval_threshold_hnl: 5000   # quotes above this total wait for human approval
+  review_bookings: true                # bookings wait for human approval
+  always_review_intents: [complaint]
+  sensitive_topics: []                 # [{name, keywords: [...], safe_reply_es, safe_reply_en}]
+  emergency_keywords: []
+  emergency_message_es: ""
+  emergency_message_en: ""

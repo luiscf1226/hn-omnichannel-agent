@@ -1,0 +1,145 @@
+# DEMO TENANT — fictional business, fictional prices, fictional contact details.
+id: baleadas-dona-tencha
+name: Baleadas Doña Tencha (DEMO)
+vertical: restaurant
+fictional: true
+city: San Pedro Sula
+address: Barrio Ejemplo, 3 Avenida Ficticia, local 4
+phone: "+504 0000-0002"
+timezone: America/Tegucigalpa
+
+channels:
+  whatsapp_phone_number_id: "100000000000002"
+  facebook_page_id: "200000000000002"
+  instagram_account_id: "300000000000002"
+
+tone:
+  persona: Tencha
+  formality: vos
+  emoji: true
+  style_notes: Cercana y alegre, como en una baleadería de barrio. Voseo hondureño.
+
+hours:
+  mon: ["06:00-21:00"]
+  tue: ["06:00-21:00"]
+  wed: ["06:00-21:00"]
+  thu: ["06:00-21:00"]
+  fri: ["06:00-22:00"]
+  sat: ["06:00-22:00"]
+  sun: ["07:00-14:00"]
+
+booking:
+  enabled: true
+  resource_es: reserva
+  resource_en: reservation
+  slot_minutes: 30
+  default_service: mesa
+
+catalog:
+  - sku: baleada-sencilla
+    name: Baleada sencilla
+    price_hnl: 25
+    category: baleadas
+    description: Tortilla de harina con frijoles, queso y mantequilla.
+    aliases: [baleada, sencilla, baleadas sencillas]
+  - sku: baleada-con-todo
+    name: Baleada con todo
+    price_hnl: 55
+    category: baleadas
+    description: Frijoles, queso, mantequilla, huevo, aguacate y carne asada.
+    aliases: [con todo, baleada especial, especial, baleada de carne]
+  - sku: baleada-huevo
+    name: Baleada con huevo
+    price_hnl: 35
+    category: baleadas
+    description: Frijoles, queso, mantequilla y huevo revuelto.
+    aliases: [de huevo, con huevo]
+  - sku: pollo-chuco
+    name: Pollo chuco
+    price_hnl: 140
+    unit: plato
+    category: platos
+    description: Pollo frito con tajadas de guineo verde, repollo y aderezo.
+    aliases: [pollo con tajadas, chuco]
+  - sku: plato-tipico
+    name: Plato típico
+    price_hnl: 160
+    unit: plato
+    category: platos
+    description: Carne asada, frijoles, queso, plátano maduro, aguacate y tortillas.
+    aliases: [tipico, plato tipico hondureño]
+  - sku: sopa-caracol
+    name: Sopa de caracol
+    price_hnl: 220
+    unit: plato
+    category: platos
+    description: Solo sábados y domingos.
+    aliases: [caracol, sopa]
+  - sku: refresco-natural
+    name: Refresco natural
+    price_hnl: 30
+    unit: vaso
+    category: bebidas
+    description: Horchata, tamarindo o jamaica.
+    aliases: [refresco, horchata, tamarindo, jamaica, natural]
+  - sku: cafe
+    name: Café de palo
+    price_hnl: 20
+    unit: taza
+    category: bebidas
+    aliases: [cafe, cafecito, coffee]
+  - sku: bandeja-50
+    name: Bandeja de 50 baleadas sencillas
+    price_hnl: 1100
+    unit: bandeja
+    category: eventos
+    description: Para eventos; pedir con 24 horas de anticipación.
+    aliases: [bandeja, bandeja de baleadas, bandeja para evento, catering]
+  - sku: mesa
+    name: Reserva de mesa
+    price_hnl: 0
+    unit: reserva
+    category: reservas
+    description: Reserva sin costo; la mesa se guarda 15 minutos.
+    aliases: [mesa, reservar mesa, table]
+    bookable: true
+    duration_min: 30
+
+faqs:
+  - id: delivery
+    q: ¿Hacen envíos a domicilio?
+    a: Sí, hacemos envíos a domicilio dentro de San Pedro Sula de 7:00 AM a 8:00 PM. El envío cuesta L 40 en zonas cercanas y L 70 en el resto de la ciudad.
+    a_en: Yes, we deliver within San Pedro Sula from 7:00 AM to 8:00 PM. Delivery costs L 40 nearby and L 70 for the rest of the city.
+    alt: [envio, domicilio, delivery, llevan a la casa, mandan, costo de envio, deliver]
+  - id: pagos
+    q: ¿Qué formas de pago aceptan?
+    a: Aceptamos efectivo, transferencia y tarjeta. Para envíos a domicilio solo efectivo o transferencia.
+    alt: [aceptan tarjeta, pago, transferencia, efectivo, payment, card]
+  - id: eventos
+    q: ¿Atienden eventos o pedidos grandes?
+    a: Sí, preparamos bandejas para eventos. Los pedidos de más de 50 baleadas se hacen con 24 horas de anticipación y 50% de anticipo.
+    alt: [eventos, pedidos grandes, cumpleaños, fiesta, reunion, catering, pedido grande]
+  - id: vegetariano
+    q: ¿Tienen opciones vegetarianas?
+    a: Sí, la baleada sencilla y la baleada con huevo no llevan carne, y podemos agregar aguacate por L 15.
+    alt: [vegetariano, vegetariana, sin carne, vegetarian]
+  - id: parqueo
+    q: ¿Tienen parqueo?
+    a: Tenemos 6 espacios de parqueo frente al local.
+    alt: [estacionamiento, parquear, parking]
+
+knowledge_docs:
+  - knowledge/baleadas-dona-tencha/info.md
+
+escalation:
+  low_confidence_threshold: 0.6
+  quote_approval_threshold_hnl: 2000
+  review_bookings: true
+  always_review_intents: [complaint]
+  sensitive_topics:
+    - name: food_safety
+      keywords: [intoxicacion, intoxicado, intoxicada, me enferme, nos enfermamos, me cayo mal, alergia, alergico,
+                 alergica, vomito, diarrea, food poisoning, allergic, allergy, got sick]
+      safe_reply_es: Lamentamos mucho leer esto y lo tomamos muy en serio. Una persona encargada va a revisar tu mensaje y te contactará personalmente.
+      safe_reply_en: We're very sorry to read this and we take it seriously. A manager will review your message and contact you personally.
+  emergency_keywords: []

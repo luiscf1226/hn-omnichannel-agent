@@ -1,0 +1,144 @@
+# DEMO TENANT — fictional business, fictional prices, fictional contact details.
+id: clinica-santa-lucia
+name: Clínica Santa Lucía (DEMO)
+vertical: clinic
+fictional: true
+city: Tegucigalpa
+address: Col. Ejemplo, Calle Ficticia 12, Edificio Demo
+phone: "+504 0000-0001"
+timezone: America/Tegucigalpa
+
+channels:
+  whatsapp_phone_number_id: "100000000000001"
+  facebook_page_id: "200000000000001"
+  instagram_account_id: "300000000000001"
+
+tone:
+  persona: Lucía
+  formality: usted
+  emoji: true
+  style_notes: Cálida y profesional. Nunca da diagnósticos ni recomienda medicamentos.
+
+hours:
+  mon: ["08:00-17:00"]
+  tue: ["08:00-17:00"]
+  wed: ["08:00-17:00"]
+  thu: ["08:00-17:00"]
+  fri: ["08:00-17:00"]
+  sat: ["08:00-12:00"]
+  sun: []
+
+booking:
+  enabled: true
+  resource_es: cita
+  resource_en: appointment
+  slot_minutes: 30
+  default_service: consulta-general
+
+catalog:
+  - sku: consulta-general
+    name: Consulta general
+    price_hnl: 500
+    unit: consulta
+    category: consultas
+    description: Evaluación con médico general, 30 minutos.
+    aliases: [consulta, consulta medica, medico general, general consultation, doctor visit]
+    bookable: true
+    duration_min: 30
+  - sku: consulta-pediatrica
+    name: Consulta pediátrica
+    price_hnl: 600
+    unit: consulta
+    category: consultas
+    description: Atención para niños de 0 a 14 años con pediatra.
+    aliases: [pediatra, pediatria, consulta para niño, consulta para niña, pediatric consultation, pediatrician]
+    bookable: true
+    duration_min: 30
+  - sku: limpieza-dental
+    name: Limpieza dental
+    price_hnl: 900
+    unit: sesión
+    category: odontología
+    description: Profilaxis con ultrasonido y pulido.
+    aliases: [limpieza de dientes, profilaxis, dental cleaning, teeth cleaning]
+    bookable: true
+    duration_min: 30
+  - sku: hemograma
+    name: Hemograma completo
+    price_hnl: 250
+    unit: examen
+    category: laboratorio
+    description: Resultados el mismo día antes de las 4:00 PM.
+    aliases: [hemograma, examen de sangre, blood test]
+  - sku: ultrasonido
+    name: Ultrasonido abdominal
+    price_hnl: 1200
+    unit: estudio
+    category: imágenes
+    description: Requiere ayuno de 6 horas.
+    aliases: [ultrasonido, ultra, ecografia, ultrasound]
+    bookable: true
+    duration_min: 30
+  - sku: electrocardiograma
+    name: Electrocardiograma
+    price_hnl: 800
+    unit: estudio
+    category: cardiología
+    description: Incluye lectura por cardiólogo.
+    aliases: [electro, ekg, ecg]
+  - sku: chequeo-ejecutivo
+    name: Chequeo ejecutivo
+    price_hnl: 4200
+    unit: paquete
+    category: paquetes
+    description: Consulta general, hemograma, electrocardiograma, ultrasonido abdominal y perfil lipídico.
+    aliases: [chequeo completo, chequeo general, paquete ejecutivo, executive checkup, full checkup]
+
+faqs:
+  - id: pagos
+    q: ¿Qué formas de pago aceptan?
+    a: Aceptamos efectivo, tarjeta de crédito o débito y transferencia bancaria. No trabajamos con cheques.
+    a_en: We accept cash, credit or debit cards, and bank transfers. We do not take checks.
+    alt: [aceptan tarjeta, pagar con tarjeta, transferencia, efectivo, pago, payment, credit card]
+  - id: seguros
+    q: ¿Trabajan con seguros médicos?
+    a: Trabajamos con Seguros Ficticios S.A. y Aseguradora Demo. Para otros seguros entregamos factura para reembolso.
+    alt: [seguro medico, aseguradora, cobertura, insurance]
+  - id: parqueo
+    q: ¿Tienen parqueo?
+    a: Sí, contamos con parqueo gratuito para pacientes en el sótano del edificio.
+    a_en: Yes, we have free parking for patients in the building's basement.
+    alt: [estacionamiento, donde parquear, parking]
+  - id: resultados
+    q: ¿Cuánto tardan los resultados de laboratorio?
+    a: Los exámenes de laboratorio de rutina se entregan el mismo día antes de las 4:00 PM si la muestra se toma antes de las 10:00 AM.
+    alt: [resultados, cuando entregan examenes, tardan los examenes, lab results]
+  - id: ninos
+    q: ¿Atienden niños?
+    a: Sí, atendemos niños de 0 a 14 años en consulta pediátrica, de lunes a viernes.
+    alt: [atienden niños, pediatra, bebes, menores, children, kids]
+  - id: domicilio
+    q: ¿Hacen consultas a domicilio?
+    a: Por el momento no realizamos consultas a domicilio; toda la atención es en la clínica.
+    alt: [visita a domicilio, van a la casa, home visit]
+
+knowledge_docs:
+  - knowledge/clinica-santa-lucia/politicas.md
+
+escalation:
+  low_confidence_threshold: 0.6
+  quote_approval_threshold_hnl: 3000
+  review_bookings: true
+  always_review_intents: [complaint]
+  sensitive_topics:
+    - name: medical_advice
+      keywords: [dolor, duele, fiebre, calentura, sintoma, sintomas, medicamento, medicina, pastilla, pastillas, dosis,
+                 receta, antibiotico, diagnostico, embarazada, embarazo, sangrado, vomito, vomitos, diarrea, alergia,
+                 infeccion, mareo, que tomo, que le doy, puedo tomar, es grave, es normal, fever, pain, symptoms,
+                 medication, dose, pregnant, bleeding]
+      safe_reply_es: Por su seguridad no puedo dar orientación médica ni recomendar medicamentos por este medio. Con gusto le ayudamos a agendar una consulta; un miembro del equipo revisará su mensaje y le responderá.
+      safe_reply_en: For your safety I can't give medical advice or recommend medication over chat. We can help you book a consultation; a team member will review your message and reply.
+  emergency_keywords: [emergencia, urgencia, urgente, no puede respirar, no respira, dolor de pecho, dolor en el pecho,
+                       se desmayo, desmayo, convulsion, mucha sangre, emergency, chest pain, cant breathe]
+  emergency_message_es: "⚠️ Si se trata de una emergencia, llame al 911 o acuda de inmediato a la emergencia más cercana."
+  emergency_message_en: "⚠️ If this is an emergency, call 911 or go to the nearest emergency room right away."
