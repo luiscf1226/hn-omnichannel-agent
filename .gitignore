@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+data/
+*.sqlite
+*.sqlite-*
+*.db
+evals/results/*
+!evals/results/latest.json
+!evals/results/latest.md

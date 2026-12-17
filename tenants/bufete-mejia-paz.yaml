@@ -1,0 +1,130 @@
+# DEMO TENANT — fictional business, fictional prices, fictional contact details.
+id: bufete-mejia-paz
+name: Bufete Mejía Paz & Asociados (DEMO)
+vertical: professional_services
+fictional: true
+city: Tegucigalpa
+address: Torre Ejemplo, piso 7, oficina 704, Bulevar Ficticio
+phone: "+504 0000-0003"
+timezone: America/Tegucigalpa
+
+channels:
+  whatsapp_phone_number_id: "100000000000003"
+  facebook_page_id: "200000000000003"
+  instagram_account_id: "300000000000003"
+
+tone:
+  persona: Andrea
+  formality: usted
+  emoji: false
+  style_notes: Formal, sobrio y preciso. Sin emojis. Nunca da asesoría legal por chat.
+
+hours:
+  mon: ["08:30-17:30"]
+  tue: ["08:30-17:30"]
+  wed: ["08:30-17:30"]
+  thu: ["08:30-17:30"]
+  fri: ["08:30-16:30"]
+  sat: []
+  sun: []
+
+booking:
+  enabled: true
+  resource_es: consulta
+  resource_en: consultation
+  slot_minutes: 60
+  default_service: consulta-legal
+
+catalog:
+  - sku: consulta-legal
+    name: Consulta legal inicial
+    price_hnl: 800
+    unit: consulta
+    category: consultas
+    description: Reunión de 60 minutos con un abogado; se acredita si contrata el servicio.
+    aliases: [consulta, consulta con abogado, asesoria legal, cita con abogado, legal consultation, lawyer consultation]
+    bookable: true
+    duration_min: 60
+  - sku: constitucion-sociedad
+    name: Constitución de sociedad mercantil
+    price_hnl: 18000
+    unit: trámite
+    category: corporativo
+    description: Incluye escritura, inscripción en el Registro Mercantil y RTN. No incluye tasas registrales.
+    aliases: [constituir sociedad, constituir empresa, crear empresa, abrir empresa, sociedad anonima, s de rl,
+              registrar empresa, incorporation, company incorporation]
+  - sku: registro-marca
+    name: Registro de marca
+    price_hnl: 9500
+    unit: trámite
+    category: propiedad intelectual
+    description: Búsqueda de antecedentes y solicitud ante la oficina de propiedad intelectual, una clase.
+    aliases: [registrar marca, marca, registro de mi marca, trademark, trademark registration]
+  - sku: autenticacion
+    name: Autenticación de documento
+    price_hnl: 350
+    unit: documento
+    category: notarial
+    description: Autenticación notarial de firma o fotocopia.
+    aliases: [autentica, autenticar, autenticacion de firma, autenticas, notarizar, notarization]
+  - sku: declaracion-isr
+    name: Declaración de ISR persona natural
+    price_hnl: 1500
+    unit: declaración
+    category: contable
+    description: Preparación y presentación de la declaración anual.
+    aliases: [declaracion de renta, declaracion de impuestos, isr, impuesto sobre la renta, tax return]
+  - sku: contabilidad-pyme
+    name: Contabilidad mensual para PYME
+    price_hnl: 4500
+    unit: mes
+    category: contable
+    description: Registros contables, declaraciones mensuales y un informe de resultados.
+    aliases: [contabilidad, contador, llevar contabilidad, contabilidad mensual, accounting, bookkeeping]
+  - sku: divorcio-mutuo
+    name: Divorcio por mutuo consentimiento
+    price_hnl: 15000
+    unit: trámite
+    category: familia
+    description: Honorarios por el trámite completo cuando ambas partes están de acuerdo.
+    aliases: [divorcio, divorciarme, divorce]
+
+faqs:
+  - id: pagos
+    q: ¿Qué formas de pago aceptan?
+    a: Aceptamos transferencia bancaria, tarjeta y cheque certificado. Los trámites requieren un anticipo del 50%.
+    alt: [aceptan tarjeta, pago, anticipo, transferencia, payment, card]
+  - id: requisitos-sociedad
+    q: ¿Qué requisitos necesito para constituir una sociedad?
+    a: Para constituir una sociedad se necesita copia del DNI y RTN de cada socio, el nombre propuesto, el capital social y la actividad de la empresa. El trámite tarda aproximadamente 15 días hábiles.
+    alt: [requisitos empresa, que necesito para crear empresa, documentos sociedad, cuanto tarda constituir, requirements company]
+  - id: modalidad
+    q: ¿Atienden en línea o solo presencial?
+    a: Atendemos de forma presencial en nuestra oficina y también por videollamada para clientes fuera de Tegucigalpa.
+    alt: [virtual, en linea, videollamada, zoom, remoto, online, presencial]
+  - id: areas
+    q: ¿Qué áreas de práctica manejan?
+    a: Manejamos derecho corporativo, propiedad intelectual, familia, servicios notariales y contabilidad para personas y PYME. No llevamos casos penales.
+    alt: [que servicios ofrecen, areas, especialidad, ven casos penales, laboral, services]
+  - id: confidencialidad
+    q: ¿Mi consulta es confidencial?
+    a: Sí. Toda la información que comparta con el bufete está protegida por el secreto profesional.
+    alt: [confidencial, privacidad, secreto profesional, confidential]
+
+knowledge_docs:
+  - knowledge/bufete-mejia-paz/servicios.md
+
+escalation:
+  low_confidence_threshold: 0.6
+  quote_approval_threshold_hnl: 10000
+  review_bookings: true
+  always_review_intents: [complaint]
+  sensitive_topics:
+    - name: legal_advice
+      keywords: [me demandaron, me quieren demandar, puedo demandar, me pueden demandar, es legal, es ilegal, que hago si,
+                 me despidieron, detuvieron, arrestaron, detenido, preso, que hago, tengo derecho, me pueden quitar, me pueden embargar,
+                 embargo, pension alimenticia, custodia, herencia, me estafaron, citatorio, orden de captura, que me
+                 recomienda, que procede, can i sue, is it legal, got fired, arrested, my rights]
+      safe_reply_es: Por este medio no podemos brindar asesoría legal sobre un caso concreto. Un abogado del bufete revisará su mensaje y le contactará; si lo desea, podemos agendarle una consulta legal inicial.
+      safe_reply_en: We cannot provide legal advice on a specific case over chat. An attorney will review your message and contact you; we can also schedule an initial legal consultation.
+  emergency_keywords: []

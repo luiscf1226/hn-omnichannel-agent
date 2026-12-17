@@ -1,0 +1,46 @@
+# Default:            docker compose up --build              → app with the SQLite checkpointer
+# Postgres variant:   docker compose --profile postgres up --build
+#   (app-postgres persists LangGraph checkpoints in Postgres; demo-only local credentials below)
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      APP_ENV: demo
+      LLM_PROVIDER: ${LLM_PROVIDER:-offline}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes: ["agent-data:/data"]
+
+  app-postgres:
+    profiles: ["postgres"]
+    build:
+      context: .
+      args: { EXTRAS: "[postgres]" }
+    ports: ["8001:8000"]
+    environment:
+      APP_ENV: demo
+      CHECKPOINTER: postgres
+      POSTGRES_URL: postgresql://agent:agent-local-demo@postgres:5432/agent
+    volumes: ["agent-pg-app-data:/data"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  postgres:
+    profiles: ["postgres"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agent-local-demo   # local demo database only
+      POSTGRES_DB: agent
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  agent-data:
+  agent-pg-app-data:
+  pg-data:

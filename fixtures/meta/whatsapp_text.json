@@ -1,0 +1,21 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [{
+    "id": "900000000000001",
+    "changes": [{
+      "field": "messages",
+      "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {"display_phone_number": "50400000001", "phone_number_id": "100000000000001"},
+        "contacts": [{"profile": {"name": "Cliente Ficticio"}, "wa_id": "50499990001"}],
+        "messages": [{
+          "from": "50499990001",
+          "id": "wamid.FIXTURE0001",
+          "timestamp": "1772467200",
+          "type": "text",
+          "text": {"body": "Buenas, a q hora abren mañana?"}
+        }]
+      }
+    }]
+  }]
+}
